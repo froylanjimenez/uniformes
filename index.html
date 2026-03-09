@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedido de Uniformes - LIFE</title>
+    <title>Uniformes Sin publicidad barata - CESUM 2026</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #004481; /* Azul Profesional */
+            --primary: #004481;
             --accent: #00a9e0;
             --text: #333;
             --bg: #f4f7f9;
@@ -34,7 +34,7 @@
             width: 100%;
         }
 
-        h2 { color: var(--primary); margin-top: 0; text-align: center; }
+        h2 { color: var(--primary); margin-top: 0; text-align: center; line-height: 1.2; }
         
         .info-box {
             background: #eef5ff;
@@ -51,6 +51,16 @@
             color: #d32f2f;
             text-align: center;
             margin-bottom: 10px;
+        }
+
+        .package-detail {
+            background: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
         }
 
         label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em; }
@@ -79,7 +89,7 @@
         }
 
         button:hover { background-color: #003366; }
-        button:disabled { background-color: #ccc; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
 
         .footer-info {
             margin-top: 25px;
@@ -96,11 +106,14 @@
 <body>
 
 <div class="container">
-    <h2>Formato Pedido LIFE</h2>
+    <h2>Uniformes Sin publicidad barata<br>CESUM 2026</h2>
     
     <div class="info-box">
         <span class="price-tag">Costo Final: $90.000 (Envío incluido)</span>
-        <p>• Entrega: <b>10 días hábiles</b> después del abono.<br>
+        <div class="package-detail">
+            Incluye: 1 Manga Larga + 1 Manga Corta + Pantaloneta + Medias
+        </div>
+        <p style="margin-top:15px;">• Entrega: <b>10 días hábiles</b> después del abono.<br>
         • Pago BBVA: Transferencia o Llave al <span class="highlight">3008034308</span>.</p>
     </div>
 
@@ -118,6 +131,7 @@
                     <option value="M">M</option>
                     <option value="L">L</option>
                     <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
                     <option value="12">12</option>
                     <option value="14">14</option>
                     <option value="16">16</option>
@@ -129,14 +143,8 @@
             </div>
         </div>
 
-        <label for="manga">Tipo de Manga</label>
-        <select id="manga" name="manga" required>
-            <option value="Corta">Manga Corta</option>
-            <option value="Larga">Manga Larga</option>
-        </select>
-
-        <label for="comentario">Posición o Comentario Extra</label>
-        <textarea id="comentario" name="comentario" rows="2" placeholder="Ej: Arquero, Medias adicionales..."></textarea>
+        <label for="comentario">Comentarios adicionales</label>
+        <textarea id="comentario" name="comentario" rows="2" placeholder="Ej: Portero, indicaciones de envío..."></textarea>
 
         <button type="submit" id="submit-btn">Registrar Pedido</button>
     </form>
@@ -156,20 +164,21 @@
         btn.disabled = true;
         btn.innerText = 'Enviando datos...';
 
+        // Usamos FormData para capturar los campos nombre, talla, numero, comentario
         fetch(scriptURL, { 
             method: 'POST', 
-            mode: 'no-cors', // Necesario para evitar bloqueos de CORS con Apps Script
+            mode: 'no-cors', 
             body: new FormData(form)
         })
         .then(() => {
-            alert('¡Información enviada con éxito! Recuerda enviar el soporte a Froylan.');
+            alert('¡Información registrada! No olvides enviar el soporte de pago a Froylan.');
             form.reset();
             btn.disabled = false;
             btn.innerText = 'Registrar Pedido';
         })
         .catch(error => {
             console.error('Error:', error);
-            alert('Hubo un problema al enviar. Verifica tu conexión.');
+            alert('Hubo un error. Verifica que el script de Google esté publicado como "Cualquiera".');
             btn.disabled = false;
             btn.innerText = 'Registrar Pedido';
         });
