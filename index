@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido de Uniformes - LIFE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #004481; /* Azul Profesional */
+            --accent: #00a9e0;
+            --text: #333;
+            --bg: #f4f7f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 { color: var(--primary); margin-top: 0; text-align: center; }
+        
+        .info-box {
+            background: #eef5ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+        }
+
+        .price-tag {
+            display: block;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #d32f2f;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #003366; }
+        button:disabled { background-color: #ccc; }
+
+        .footer-info {
+            margin-top: 25px;
+            font-size: 0.85em;
+            color: #666;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .highlight { color: var(--primary); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formato Pedido LIFE</h2>
+    
+    <div class="info-box">
+        <span class="price-tag">Costo Final: $90.000 (Envío incluido)</span>
+        <p>• Entrega: <b>10 días hábiles</b> después del abono.<br>
+        • Pago BBVA: Transferencia o Llave al <span class="highlight">3008034308</span>.</p>
+    </div>
+
+    <form id="order-form">
+        <label for="nombre">Nombre en el Uniforme</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: J. PEREZ" required>
+
+        <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label for="talla">Talla</label>
+                <select id="talla" name="talla" required>
+                    <option value="">Seleccione...</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="12">12</option>
+                    <option value="14">14</option>
+                    <option value="16">16</option>
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label for="numero">Número</label>
+                <input type="number" id="numero" name="numero" placeholder="0-99" required>
+            </div>
+        </div>
+
+        <label for="manga">Tipo de Manga</label>
+        <select id="manga" name="manga" required>
+            <option value="Corta">Manga Corta</option>
+            <option value="Larga">Manga Larga</option>
+        </select>
+
+        <label for="comentario">Posición o Comentario Extra</label>
+        <textarea id="comentario" name="comentario" rows="2" placeholder="Ej: Arquero, Medias adicionales..."></textarea>
+
+        <button type="submit" id="submit-btn">Registrar Pedido</button>
+    </form>
+
+    <div class="footer-info">
+        Enviar soporte de pago a <strong>Froylan Jimenez</strong>.
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbykTq3y7CenG9Q__y0NwWV_WxJ1Lfr-XDxLsWNqSTel2OpheOtJiokc0RC-ueni_4_jPA/exec';
+    const form = document.getElementById('order-form');
+    const btn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = 'Enviando datos...';
+
+        fetch(scriptURL, { 
+            method: 'POST', 
+            mode: 'no-cors', // Necesario para evitar bloqueos de CORS con Apps Script
+            body: new FormData(form)
+        })
+        .then(() => {
+            alert('¡Información enviada con éxito! Recuerda enviar el soporte a Froylan.');
+            form.reset();
+            btn.disabled = false;
+            btn.innerText = 'Registrar Pedido';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Hubo un problema al enviar. Verifica tu conexión.');
+            btn.disabled = false;
+            btn.innerText = 'Registrar Pedido';
+        });
+    });
+</script>
+
+</body>
+</html>
